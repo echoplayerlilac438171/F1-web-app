@@ -63,16 +63,16 @@ def teams():
             DivLAligned(DiceBearAvatar(name, h=24, w=24), Div(H3(name), P(location))),
         )
 
-    team = [team_card(team[0], team[1]) for team in f1_teams]
+    team_cards = [team_card(t[0], t[1]) for t in f1_teams]
 
     return Div(
-			MonsterCSS,
-			Navbar(),
-			Div(
-				Grid(*team, cols_sm=1, cols_md=1, cols_lg=2, cols_xl=3),
-				style="padding:24px; text-align:center;",
-			),
-		)
+        MonsterCSS,
+        Navbar(),
+        Div(
+            Grid(*team_cards, cols_sm=1, cols_md=1, cols_lg=2, cols_xl=3),
+            style="padding:24px; text-align:center;",
+        ),
+    )
 
 
 @rt

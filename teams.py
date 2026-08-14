@@ -12,10 +12,9 @@ f1_teams = [
     ["Racing Bulls", "United Kingdom"],
     ["Audi", "Germany"],
 ]
+if __name__ == '__main__':
+    for team in f1_teams:
+        print(team)
 
-for team in f1_teams:
-    print(team)
-
-print("\nTotal number of F1 teams on the current grid:", len(f1_teams)
-      )
+    print("\nTotal number of F1 teams on the current grid:", len(f1_teams))
 

@@ -2,6 +2,7 @@ from fasthtml.common import *
 from monsterui.all import *
 
 from drivers import f1_drivers  # Import the list of F1 drivers from drivers.py
+from teams import f1_teams  # Import the list of F1 teams from teams.py
 
 # Choose a theme color (blue, green, red, etc)
 hdrs = Theme.blue.headers()
@@ -56,13 +57,22 @@ def Navbar():
 # Make a funtion for each item in the navbar so we can link to them easily. These will be empty pages for now.
 @rt
 def teams():
+    # Create a card for each F1 team using the data from teams.py
+    def team_card(name, location):
+        return Card(
+            DivLAligned(DiceBearAvatar(name, h=24, w=24), Div(H3(name), P(location))),
+        )
+
+    team = [team_card(team[0], team[1]) for team in f1_teams]
+
     return Div(
-        MonsterCSS,
-        Navbar(),
-        H1("Teams Page"),
-        P("This is the Teams page. Content coming soon!"),
-        style="padding:24px; text-align:center;",
-    )
+			MonsterCSS,
+			Navbar(),
+			Div(
+				Grid(*team, cols_sm=1, cols_md=1, cols_lg=2, cols_xl=3),
+				style="padding:24px; text-align:center;",
+			),
+		)
 
 
 @rt
